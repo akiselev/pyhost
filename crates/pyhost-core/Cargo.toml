@@ -1,0 +1,33 @@
+[package]
+name = "pyhost-core"
+description = "Internal uv-backed environment provisioning for pyhost"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]
+anyhow.workspace = true
+chrono.workspace = true
+clap.workspace = true
+directories.workspace = true
+fs2.workspace = true
+hex.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+url.workspace = true
+uuid.workspace = true
+walkdir.workspace = true
+uv.workspace = true
+uv-cli.workspace = true
+uv-flags.workspace = true
+uv-preview.workspace = true
+uv-python.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+windows-sys.workspace = true

@@ -1,0 +1,43 @@
+[workspace]
+members = [
+    "crates/pyhost-core",
+    "crates/pyhost",
+    "crates/cargo-pyhost",
+]
+resolver = "2"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95.0"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/akiselev/pyhost"
+
+[workspace.dependencies]
+anyhow = "1.0.100"
+chrono = { version = "0.4.42", features = ["serde"] }
+clap = { version = "4.5.48", features = ["derive", "string", "env"] }
+directories = "6.0.0"
+fs2 = "0.4.3"
+hex = "0.4.3"
+libc = "0.2.176"
+parking_lot = "0.12.5"
+pyo3 = { version = "=0.29.0", default-features = false, features = ["macros"] }
+pyo3-build-config = "=0.29.0"
+serde = { version = "1.0.228", features = ["derive"] }
+serde_json = "1.0.145"
+sha2 = "0.10.9"
+thiserror = "2.0.17"
+tokio = { version = "1.47.1", features = ["rt-multi-thread", "macros", "sync", "time"] }
+url = { version = "2.5.7", features = ["serde"] }
+uuid = { version = "1.18.1", features = ["v4", "serde"] }
+walkdir = "2.5.0"
+windows-sys = { version = "0.61.2", features = ["Win32_Storage_FileSystem"] }
+
+# uv does not promise stable Rust APIs. Keep every uv dependency pinned to one commit,
+# and never expose uv-owned types from this workspace's public API.
+uv = { git = "https://github.com/astral-sh/uv.git", rev = "c430eb874eda3dc54ff2dd84822999e46e305f8f", default-features = false }
+uv-cli = { git = "https://github.com/astral-sh/uv.git", rev = "c430eb874eda3dc54ff2dd84822999e46e305f8f" }
+uv-flags = { git = "https://github.com/astral-sh/uv.git", rev = "c430eb874eda3dc54ff2dd84822999e46e305f8f" }
+uv-preview = { git = "https://github.com/astral-sh/uv.git", rev = "c430eb874eda3dc54ff2dd84822999e46e305f8f" }
+uv-python = { git = "https://github.com/astral-sh/uv.git", rev = "c430eb874eda3dc54ff2dd84822999e46e305f8f" }
