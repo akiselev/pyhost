@@ -1,6 +1,8 @@
 # pyhost
 
-`pyhost` is a batteries-included Rust crate for a **fully in-process CPython** whose private dependency environment is resolved and installed by uv.
+> **Experimental.** The environment and lifecycle APIs may change while the crate is still being validated across Python and platform combinations.
+
+`pyhost` embeds CPython directly in a Rust process and uses uv to resolve and install a private Python dependency environment.
 
 ```rust
 use pyhost::PythonBuilder;
